@@ -1,0 +1,273 @@
+/* =========================
+   CAROUSEL LIST
+   ========================= */ 
+/* Kontainer Utama Slider */
+.slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Menjaga kotak tetap proporsional mengikuti lebar card */
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #f8f9fa; /* Latar belakang untuk mengisi ruang kosong jika proporsi gambar berbeda */
+    border-radius: 12px; /* Membuat sudut card slider melengkung rapi */
+}
+
+/* Pembungkus Slide */
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Gambar di dalam Slider */
+.slide > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Memastikan gambar tampil 100% utuh tanpa ada bagian yang terpotong */
+}
+
+/* Tombol Navigasi Umum */
+button {
+    background: none;
+    border: none;
+}
+
+/* Tombol Panah Kiri & Kanan (Prev / Next) */
+.btn-slide {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    height: 3.5rem;
+    width: 3.5rem;
+    background: rgba(0, 0, 0, 0.4); /* Efek transparan gelap agar kontras dengan gambar */
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-slide:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.btn-slide .fas {
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.prev {
+    left: 1.5rem; /* Posisi di dalam batas kiri slider */
+}
+
+.next {
+    right: 1.5rem; /* Posisi di dalam batas kanan slider */
+}
+
+/* Kontainer Titik Indikator (Dots) di Bagian Tengah Bawah */
+.dots-container {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Memaksa titik-titik berada persis di tengah horizontal */
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+    pointer-events: none; /* Mencegah container menghalangi klik */
+}
+
+/* Desain Titik Indikator */
+.dot {
+    width: 25px;
+    height: 5px;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    pointer-events: auto; /* Mengaktifkan kembali fungsi klik pada titik */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active, 
+.dot:hover {
+    background: #ffffff;
+    transform: scale(1.1);
+}
+
+.ripple{
+  position: relative;
+  overflow: hidden; 
+}
+
+.ripple:before {
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.6);
+  content:'';
+  position: absolute;
+  top: 50%; left: 50%;
+  width:0; height:0;
+}
+
+.ripple:focus:before {
+  transition: all 0.5s ease-out;
+  opacity:0;
+  width:160px;
+  height:160px;
+  margin-top:-80px;
+  margin-left:-80px;
+}
+
+.btn .label {
+  transform: rotate(5deg) translateX(-10px)
+}
+
+.scroll-hidden {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+
+  /* Firefox */
+  scrollbar-width: none !important;
+
+  /* IE / Edge before */
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, Android */
+.scroll-hidden::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* Hidden Scrollbar for UI Clean */
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Categories & Menu */
+.categories .column {
+  width: 85px;
+}
+
+.categories .box {
+  height: 80px;
+}
+
+.categories .img {
+  max-height: 65px;
+  object-fit: contain;
+}
+
+/* Custom Color Tab Bootstrap 5 */
+.custom-nav-pills {
+  --bs-nav-pills-link-active-bg: white;
+  --bs-nav-pills-link-active-color: #fff;
+  --bs-nav-link-color: var(--bs-dark);
+}
+
+.password-indicator {
+  display: none;
+}
+
+.languages {
+  width: 320px;
+}
+
+.cover {
+  height: 270px;
+}
+
+.preloader {
+  height: 8rem;
+  width: 8rem;
+  border-radius: 50%;
+  border: 15px solid #aaa;
+  border-top-color: red;
+  animation-name: preloader;
+  animation-duration: 0.5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes preloader {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#signal-bars {
+  height: 14px !important;
+}
+#signal-bars span {
+  width: 3px !important;
+  display: inline-block !important;
+}
+#signal-bars span:nth-child(1) { height: 4px !important; }
+#signal-bars span:nth-child(2) { height: 7px !important; }
+#signal-bars span:nth-child(3) { height: 11px !important; }
+#signal-bars span:nth-child(4) { height: 14px !important; }
+
+#preloader-network {
+  transition: opacity 0.4s ease;
+}
+
+/* List Skill Rating */
+
+.rating {
+  display: inline-block;
+  .list {
+    
+    label {
+      display: inline-block;
+      margin: 5px 0;
+      color: #d4d4d4;
+      cursor: pointer;
+      font-size: 30px;
+      transition: color 0.2s;
+    }
+    input {
+      display: none;
+    }
+    
+    /* Efek hover menyala dari kiri ke kanan menggunakan CSS modern :has() */
+    label:hover, 
+    label:has(~ label:hover) {
+      color: gold;
+    }
+    
+    /* Aturan input:checked dihapus karena warna klik sudah di-handle oleh JavaScript (text-warning) */
+  }
+}
+
+.rating-1 {
+  width: 20%;
+}
+
+.rating-2 {
+  width: 40%;
+}
+
+.rating-3 {
+  width: 60%;
+}
+
+.rating-4 {
+  width: 80%;
+}
+
+.rating-5 {
+  width: 100%;
+}
